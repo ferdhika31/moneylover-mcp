@@ -144,6 +144,15 @@ export class MoneyloverClient {
     });
   }
 
+  async getWalletBalance(walletId) {
+    const form = new URLSearchParams();
+    form.set('walletId', ensureString(walletId, 'walletId'));
+    return this.#post('/wallet/balance', {
+      body: form.toString(),
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' }
+    });
+  }
+
   async addTransaction(params) {
     if (!params || typeof params !== 'object') {
       throw new Error('params is required');

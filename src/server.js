@@ -409,6 +409,26 @@ const registerMoneyloverTools = server => {
   );
 
   server.registerTool(
+    'get_wallet_balance',
+    {
+      title: 'Get Wallet Balance',
+      description: 'Retrieve the current balance for a specific wallet.',
+      inputSchema: {
+        ...tokenArgument,
+        walletId: z.string().min(1).describe('Wallet identifier')
+      }
+    },
+    async ({ token, walletId }) => {
+      try {
+        const data = await runWithClient(token, client => client.getWalletBalance(walletId));
+        return formatSuccess(data ?? {});
+      } catch (error) {
+        return formatError(error instanceof Error ? error : new Error(String(error)));
+      }
+    }
+  );
+
+  server.registerTool(
     'add_transaction',
     {
       title: 'Add Transaction',

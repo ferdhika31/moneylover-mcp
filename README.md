@@ -64,8 +64,18 @@ The server registers the following tools:
 | `get_user_info` | Returns profile information tied to the token. | `token` |
 | `get_wallets` | Lists wallets available to the authenticated user. | `token` |
 | `get_categories` | Lists categories for a wallet. | `token`, `walletId` |
+| `get_wallet_balance` | Retrieves the current balance for a specific wallet. | `token`, `walletId` |
 | `get_transactions` | Retrieves transactions in a date range. | `token`, `walletId`, `startDate`, `endDate` |
 | `add_transaction` | Creates a new transaction. | `token`, `walletId`, `categoryId`, `amount`, `date` (YYYY-MM-DD); optional `note`, `with` |
+
+### API Limitations
+
+Money Lover's unofficial API restricts certain operations for third-party clients. The following may return `sync_error_have_not_permission`:
+
+- **Transaction creation** (`transaction/add`) — write access is blocked for some account types.
+- **Reports** (`report/overview`, `report/by-category`, `report/by-time`) — report endpoints are restricted.
+
+Read operations (user info, wallets, wallet balance, categories, transactions, transaction search) work reliably. The `add_transaction` tool is provided but may not succeed depending on your account configuration.
 
 Tokens are not persisted; provide them explicitly when invoking tools other than `login`.
 
